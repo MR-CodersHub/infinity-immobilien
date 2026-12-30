@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login &amp; Sign Up | Infinity Immobilien UG</title>
+    <link rel="icon" type="image/webp" href="assets/logo_Infinity.webp">
+    <link rel="shortcut icon" type="image/webp" href="assets/logo_Infinity.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121113;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+            background: radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.08) 0%, rgba(18, 17, 19, 1) 48%);
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .auth-brand {
+            margin-bottom: 28px;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .auth-brand img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 6px 12px;
+            border-radius: 10px;
+        }
+
+        /* Pill Switcher */
+        .auth-pill-switch {
+            width: 100%;
+            max-width: 300px;
+            background: rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            padding: 3px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 44px;
+        }
+
+        .pill-tab {
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.82);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.22s ease, color 0.22s ease;
+        }
+
+        .pill-tab.active {
+            background: #dcdcdc;
+            color: #141414;
+            font-weight: 600;
+        }
+
+        .pill-tab:not(.active):hover {
+            color: #ffffff;
+        }
+
+        /* Forms */
+        .auth-form {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+
+        .field-group {
+            margin-bottom: 28px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .field-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .underline-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 8px 32px 10px 0;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .underline-input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .underline-input:focus {
+            border-bottom-color: #ffffff;
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 0;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+
+        .toggle-pw:hover {
+            color: #ffffff;
+        }
+
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -14px;
+            margin-bottom: 28px;
+        }
+
+        .forgot-link {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.55);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-link:hover {
+            color: #ffffff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 50px;
+            background: #ffffff;
+            color: #141414;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.92;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        .auth-message {
+            width: 100%;
+            display: none;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .auth-message.error {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+        }
+
+        .auth-message.success {
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            color: #86efac;
+        }
+
+        .back-home {
+            margin-top: 28px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-home:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+        <a href="index.html" class="auth-brand" title="Back to Home">
+            <img src="assets/logo_Infinity.webp" alt="Infinity Immobilien UG">
+        </a>
+
+        <!-- Top Pill Switch -->
+        <div class="auth-pill-switch" role="tablist" aria-label="Authentication Mode">
+            <button type="button" class="pill-tab active" id="tab-login" data-mode="login">Login</button>
+            <button type="button" class="pill-tab" id="tab-signup" data-mode="signup">Sign up</button>
+        </div>
+
+        <div id="error-message" class="auth-message error"></div>
+        <div id="signup-message" class="auth-message"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active" novalidate>
+            <div class="field-group">
+                <label class="field-label" for="email">Email</label>
+                <div class="field-input-wrap">
+                    <input type="email" id="email" class="underline-input" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="password">Password</label>
+                <div class="field-input-wrap">
+                    <input type="password" id="password" class="underline-input" required autocomplete="current-password">
+                    <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('password')" aria-label="Toggle password visibility">
+                        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="forgot-row">
+                <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="signin-btn">Login</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="auth-form" novalidate>
+            <div class="field-group">
+                <label class="field-label" for="signup-username">Username</label>
+                <div class="field-input-wrap">
+                    <input type="text" id="signup-username" class="underline-input" required autocomplete="username">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="signup-email">Email</label>
+                <div class="field-input-wrap">
+                    <input type="email" id="signup-email" class="underline-input" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="signup-password">Password</label>
+                <div class="field-input-wrap">
+                    <input type="password" id="signup-password" class="underline-input" required autocomplete="new-password">
+                    <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('signup-password')" aria-label="Toggle password visibility">
+                        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="signup-confirm">Confirm password</label>
+                <div class="field-input-wrap">
+                    <input type="password" id="signup-confirm" class="underline-input" required autocomplete="new-password">
+                    <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('signup-confirm')" aria-label="Toggle password visibility">
+                        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign up</button>
+        </form>
+
+        <a href="index.html" class="back-home">&larr; Back to website</a>
+    </div>
+
+    <script src="src/js/admin-state.js"></script>
+    <script src="src/js/auth.js"></script>
+    <script>
+        (function () {
+            const tabLogin = document.getElementById('tab-login');
+            const tabSignup = document.getElementById('tab-signup');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const errMsg = document.getElementById('error-message');
+            const signupMsg = document.getElementById('signup-message');
+
+            function switchMode(mode) {
+                errMsg.style.display = 'none';
+                signupMsg.style.display = 'none';
+                if (mode === 'signup') {
+                    tabSignup.classList.add('active');
+                    tabLogin.classList.remove('active');
+                    signupForm.classList.add('active');
+                    loginForm.classList.remove('active');
+                } else {
+                    tabLogin.classList.add('active');
+                    tabSignup.classList.remove('active');
+                    loginForm.classList.add('active');
+                    signupForm.classList.remove('active');
+                }
+            }
+
+            tabLogin.addEventListener('click', () => switchMode('login'));
+            tabSignup.addEventListener('click', () => switchMode('signup'));
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('mode') === 'signup' || params.get('tab') === 'signup') {
+                switchMode('signup');
+            }
+
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                signupMsg.style.display = 'none';
+                const username = document.getElementById('signup-username').value.trim();
+                const email = document.getElementById('signup-email').value.trim();
+                const pw = document.getElementById('signup-password').value;
+                const confirmPw = document.getElementById('signup-confirm').value;
+
+                if (!username || !email || !pw || !confirmPw) {
+                    signupMsg.className = 'auth-message error';
+                    signupMsg.textContent = 'Please fill in all fields.';
+                    signupMsg.style.display = 'block';
+                    return;
+                }
+                if (pw !== confirmPw) {
+                    signupMsg.className = 'auth-message error';
+                    signupMsg.textContent = 'Passwords do not match.';
+                    signupMsg.style.display = 'block';
+                    return;
+                }
+
+                const userData = {
+                    email: email,
+                    name: username,
+                    role: 'user',
+                    loginTime: Date.now()
+                };
+                localStorage.setItem('starline_auth_token', JSON.stringify(userData));
+                window.location.href = 'auth/user-dashboard/index.html';
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
