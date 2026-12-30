@@ -1,5 +1,5 @@
 /**
- * Starline Admin - Edit Property Logic
+ * Infinity Immobilien UG Admin - Edit Property Logic
  */
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,5 +1,5 @@
 /**
- * Starline - Secure Authentication & Session Management
+ * Infinity Immobilien UG - Secure Authentication & Session Management
  * Production-ready Vanilla JS implementation
  */
 
@@ -39,7 +39,7 @@ function handleLogin(e) {
         // Create an "auth token" (simulation)
         const userData = {
             email: email,
-            name: 'Starline Admin',
+            name: 'Infinity Immobilien UG Admin',
             role: 'admin',
             loginTime: Date.now()
         };
@@ -192,7 +192,7 @@ function showWelcomePopup(user) {
             </svg>
         </div>
         <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; color: #0f172a;">Welcome, ${user.name}</h2>
-        <p style="color: #64748b; font-size: 1.1rem; line-height: 1.6; margin-bottom: 40px;">Professional access granted to ${user.role === 'admin' ? 'Starline Management' : 'your Starline portfolio'}. Experience the global standard in luxury curation.</p>
+        <p style="color: #64748b; font-size: 1.1rem; line-height: 1.6; margin-bottom: 40px;">Professional access granted to ${user.role === 'admin' ? 'Infinity Immobilien UG Management' : 'your Infinity Immobilien UG portfolio'}. Experience the global standard in luxury curation.</p>
         <button id="close-welcome-btn" class="nav-cta" style="width: 100%; padding: 18px; border-radius: 12px; margin: 0; font-weight: 700; font-size: 1rem; cursor: pointer;">Enter Workspace</button>
         <p style="margin-top: 24px; font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Managed by MrCodersHub</p>
     `;

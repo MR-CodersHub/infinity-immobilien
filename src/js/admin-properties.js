@@ -1,5 +1,5 @@
 /**
- * Starline Admin - Properties Management
+ * Infinity Immobilien UG Admin - Properties Management
  */
 
 document.addEventListener('DOMContentLoaded', () => {

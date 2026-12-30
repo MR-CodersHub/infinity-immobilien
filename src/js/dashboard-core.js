@@ -1,6 +1,6 @@
 /**
  * Dashboard Core - Data Persistence & Management
- * Starline - Dashboard Logic & Data Persistence
+ * Infinity Immobilien UG - Dashboard Logic & Data Persistence
  * Uses localStorage to simulate a database for properties, inquiries, and user actions.
  */
 

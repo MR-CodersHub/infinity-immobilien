@@ -1,5 +1,5 @@
 /**
- * Starline Dashboard - Unified State & Logic
+ * Infinity Immobilien UG Dashboard - Unified State & Logic
  * Consolidation of AdminState and Dashboard Logic
  */
 

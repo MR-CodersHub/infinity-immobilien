@@ -1,5 +1,5 @@
 /**
- * Starline Navbar - Responsive Logic
+ * Infinity Immobilien UG Navbar - Responsive Logic
  */
 document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.querySelector('.mobile-nav-toggle');

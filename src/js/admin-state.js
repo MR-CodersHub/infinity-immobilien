@@ -1,5 +1,5 @@
 /**
- * Starline Admin State Management
+ * Infinity Immobilien UG Admin State Management
  * Handles persistence and CRUD for Properties, Inquiries, and Users
  */
 
@@ -268,9 +268,9 @@ const AdminState = {
             localStorage.setItem(STORAGE_KEYS.PROPERTIES, JSON.stringify(DEFAULT_DATA.properties));
             localStorage.setItem(STORAGE_KEYS.INQUIRIES, JSON.stringify(DEFAULT_DATA.inquiries));
             localStorage.setItem('starline_data_version', DATA_VERSION);
-            console.log('Starline: Initialized 5 German property listings.');
+            console.log('Infinity Immobilien UG: Initialized 5 German property listings.');
         } else {
-            console.log('Starline: AdminState initialized with ' + currentProps.length + ' properties.');
+            console.log('Infinity Immobilien UG: AdminState initialized with ' + currentProps.length + ' properties.');
         }
 
         if (!localStorage.getItem(STORAGE_KEYS.INQUIRIES)) {

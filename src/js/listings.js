@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
             if (email === AUTH_CONFIG.ADMIN_EMAIL && password === AUTH_CONFIG.ADMIN_PASS) {
-                const userData = { email, name: 'Starline Admin', role: 'admin', loginTime: Date.now() };
+                const userData = { email, name: 'Infinity Immobilien UG Admin', role: 'admin', loginTime: Date.now() };
                 localStorage.setItem(AUTH_CONFIG.STORAGE_KEY, JSON.stringify(userData));
                 window.location.href = getRootPath() + 'auth/admin-dashboard/index.html';
             } else {
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function renderProperties() {
             properties = getProps();
-            console.log('Starline: Rendering ' + properties.length + ' properties. Current visible: ' + visibleCount);
+            console.log('Infinity Immobilien UG: Rendering ' + properties.length + ' properties. Current visible: ' + visibleCount);
 
             if (properties.length === 0) {
                 grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">No properties found. Please refresh to reset data.</p>';
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const toShow = properties.slice(0, visibleCount);
 
             toShow.forEach(prop => {
-                console.log('Starline: Rendering property: ' + prop.name + ' - Image: ' + (prop.image ? 'Yes' : 'No'));
+                console.log('Infinity Immobilien UG: Rendering property: ' + prop.name + ' - Image: ' + (prop.image ? 'Yes' : 'No'));
                 const card = document.createElement('div');
                 card.className = 'property-card';
 

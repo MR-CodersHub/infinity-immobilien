@@ -1,4 +1,4 @@
-/* Starline Luxury Navigation & Interactions */
+/* Infinity Immobilien UG Luxury Navigation & Interactions */
 
 document.addEventListener('DOMContentLoaded', () => {
     // Scroll Effects

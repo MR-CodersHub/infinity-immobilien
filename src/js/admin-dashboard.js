@@ -1,5 +1,5 @@
 /**
- * Starline Admin - Core Layout & Dashboard Stats
+ * Infinity Immobilien UG Admin - Core Layout & Dashboard Stats
  */
 
 document.addEventListener('DOMContentLoaded', () => {
